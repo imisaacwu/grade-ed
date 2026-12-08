@@ -620,6 +620,10 @@ body {
     font-weight: 700;
     color: var(--text);
 }
+.modal-content h3 {
+    text-align: center;
+    padding: 10px;
+}
 .modal-field { margin-bottom: 14px; }
 /* Section-style label for the *field* itself (e.g. "Name", "Trigger message").
    Only direct children, and never the inline checkbox label, so we don't
@@ -661,6 +665,12 @@ body {
     justify-content: flex-end;
     gap: 8px;
     margin-top: 4px;
+}
+
+.modal-container {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
 }
 
 /* ============================================================

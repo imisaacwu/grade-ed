@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import type { View, Library } from '../types';
+import { ImportModal } from '../components/ImportModal';
 import LibraryItem from '../components/LibraryItem';
 import LibraryModal from '../components/LibraryModal';
 import {
@@ -15,6 +16,7 @@ type HomeProps = {
 
 const Home: React.FC<HomeProps> = ({ navigate }) => {
   const [libraries, setLibraries] = useState<{ [name: string]: Library }>({});
+  const [importing, setImporting] = useState(false);
   const [showModal, setShowModal] = useState(false);
   const [editingLibrary, setEditingLibrary] = useState<Partial<Library> | null>(null);
   const importInputRef = useRef<HTMLInputElement>(null);
@@ -134,11 +136,11 @@ const Home: React.FC<HomeProps> = ({ navigate }) => {
             setShowModal(true);
           }}
         >
-          ➕ New Library
+          + New Library
         </button>
         <button
           className="secondary-button"
-          onClick={() => importInputRef.current?.click()}
+          onClick={() => setImporting(true)}
           title="Import libraries from JSON"
         >
           📥 Import
@@ -178,8 +180,21 @@ const Home: React.FC<HomeProps> = ({ navigate }) => {
         <div className="empty-state">
           <div className="empty-icon">📚</div>
           <div className="empty-title">No libraries yet</div>
-          <div className="empty-subtitle">Click "➕ New Library" to get started!</div>
+          <div className="empty-subtitle">Click "+ New Library" to get started!</div>
         </div>
+      )}
+
+      {importing && (
+        <ImportModal
+          importRef={importInputRef}
+          onCancel={() => {
+            setImporting(false);
+          }}
+          onImport={(lib) => {
+            handleSaveLibrary(lib)
+            setImporting(false);
+          }}
+        />
       )}
 
       {showModal && editingLibrary && (
